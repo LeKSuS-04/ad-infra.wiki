@@ -8,9 +8,9 @@ The entire script is wrapped in a Docker, which encapsulates all the dependencie
 
 Of course, you could install everything on your machine. Then you could install dependencies for the main script from `requirements.txt` and run the tool. Or, even better, use virtual environment. But Docker manages headache of installation all the different tools needed for you, everything you need is just to pull the image from Docker Hub or build it yourself with just one command!
 
-Furthermore, you can spin up whole development environment, which includes various tools used during development, such as `black` and `ruff`, using [devcontainers](https://containers.dev/).
+Furthermore, you can spin up whole development environment, which includes various tools used during development, such as `black` and `ruff`, using [devcontainers](https://containers.dev/). Recommended devcontainers configuration is provided in the `./devcontainer` directory.
 
-But Docker command tend to be convoluted. Because of the details described in "How?" section below, the full command for container deployment looks like this:
+But Docker command tend to be convoluted. Because of the details described in [How?](https://github.com/LeKSuS-04/ad-infra/wiki/Makefile-&-Docker#how) section below, the full command for container deployment looks like this:
 
 ```bash
 docker run \
