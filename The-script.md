@@ -21,3 +21,8 @@ Tasks themselves are characterized by only two variables: their dependencies and
 This structure not only provides easy way of breaking down complex process into simple tasks, but also allows executing of multiple tasks at the same time, which increases the speed of deployment. This sounds cool on paper, but in reality isn't much of a gain, since all the long tasks are "blocking" in a sense that they must be executed in order for all the following tasks to run.
 
 This leaves us with an intelligent system, that can automatically construct graph of dependencies for each task, ensure that this graph doesn't contain any cycles and execute obtained sequence of tasks in the correct order.
+
+### Idempotency
+It is highly encouraged to make tasks [idempotent](https://en.wikipedia.org/wiki/Idempotence). In other words, the result must be the same, no matter how many times the task is executed. Sometimes tasks are idempotent by themselves (for example, loading config is deterministic and loading the same config will always result in the same value in memory). Other task require a bit of thinking (for example, `get_ssh_key` only generates key if it doesn't find already existing one where it is expected to be located).
+
+Tools, which are used by the script (`terraform` and `ansible`) also encourage use of idempotency. Terraform saves it's state between runs and doesn't re-do anything, that have already been done. With Ansible, it is also considered a good practice to write it's playbooks to be idempotent.
