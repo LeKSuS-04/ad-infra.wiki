@@ -51,7 +51,7 @@ game:
 
   # Timestamp to launch checkers and open network (allows players to attack
   # each other, submit flags, etc.).
-  # It is recommended to set this at least 15 minutes in the future from deploying
+  # It is recommended to schedule this at least 15 minutes after deploying
   # infrastructure, since the jury usually is deployed and configured faster than
   # vulnboxes, resulting in lower initial SLA for participants.
   # Format:   YYYY-MM-DD hh-mm-ss
@@ -186,3 +186,9 @@ teams:
 
 ```
 </details>
+
+### Have questions?
+
+If something is still unclear, you can dig into the code to get an idea of how values are parsed and what they are used for. Good starting points would be this 2 files:
+* [script/models/loaded_config.py](https://github.com/LeKSuS-04/ad-infra/blob/master/script/models/loaded_config.py) - pydantic models of config with structure, types and validators.
+* [script/tasks/other/load_config/__init__.py](https://github.com/LeKSuS-04/ad-infra/blob/master/script/tasks/other/load_config/__init__.py) - how the config is loaded.
