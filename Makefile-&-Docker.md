@@ -32,7 +32,7 @@ Of course, nobody wants to run this by hand. Because of that, repository provide
 
 ### How?
 
-Since the script manipulates a lot of different files whilst executing, it requires some volumes to persist the data between runs. At the moment there is a total of 7 volumes (4 anonymous and 3 named):
+Since the script manipulates a lot of different files whilst executing, it requires some volumes to persist the data between runs. Currently there is a total of 7 volumes (4 anonymous and 3 named):
 
 * `/etc/passwd:/etc/passwd:ro` - read-only volume with user data, which makes host user available inside docker
 * `./config.yaml:/app/config.yaml`, `./teams.yaml:/app/teams.yaml` - simple read-only volumes that provide container access to configuration files;
